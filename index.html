@@ -243,7 +243,7 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 <ul class="checklist">
 <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Send a clear photo — even an old drawing works</span></li>
 <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Free preview available on request</span></li>
-<li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>You approve it before paying anything</span></li>
+<li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Pay via UPI — or request a free preview first</span></li>
 <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>We print, pack and deliver your keepsake</span></li>
 </ul>
 <a class="btn" href="#order">Send us their drawing →</a>
@@ -254,7 +254,7 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 <h2>From paper to keepsake in <em style="color:var(--yellow)">three steps</em></h2></div>
 <div class="step-grid">
 <div class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></div><div class="step-num">STEP 1</div><h3>Pick a keepsake</h3><p>Choose a mug, tote, cushion, water bottle, pencil case or notebook.</p></div>
-<div class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div><div class="step-num">STEP 2</div><h3>Share the artwork</h3><p>Upload a clear photo right here. We'll reply on WhatsApp with a preview and quote.</p></div>
+<div class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div><div class="step-num">STEP 2</div><h3>Share the artwork</h3><p>Take a photo or upload it right here — the built-in scanner cleans it up for printing.</p></div>
 <div class="step"><div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div><div class="step-num">STEP 3</div><h3>Pay &amp; receive</h3><p>Pay via UPI in the order form — or request a free preview first — and we print and deliver.</p></div>
 </div></div></section>
 
@@ -337,16 +337,10 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 </div>
 </div></div></section>
 
-<section id="launch"><div class="shell" style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center">
-<div><p class="eyebrow">Meet Scribbly</p><h2>Watch the <em>launch</em></h2>
-<p style="color:var(--muted);font-size:18px;margin:14px 0 20px">A little look at what happens when classroom art goes home.</p>
-<a href="https://www.instagram.com/scribb.lyy/" target="_blank" rel="noopener" style="font-weight:700;color:var(--magenta)">Find us on Instagram @scribb.lyy ↗</a></div>
-<iframe src="https://www.instagram.com/reel/Dg63LvGsfo0/embed" title="Scribbly school and nursery partnership launch reel" width="326" height="580" style="border:0;border-radius:18px;max-width:90vw" loading="lazy" allowfullscreen></iframe>
-</div></section>
 <section id="faq"><div class="shell">
 <div class="section-head center"><p class="eyebrow">Good Questions</p><h2>Before you <em>order</em></h2></div>
 <div class="faq">
-<details><summary>How do I send the drawing?</summary><p>Use the order form above — upload a clear, straight-on photo of the artwork. Daylight works best, no scanner needed.</p></details>
+<details><summary>How do I send the drawing?</summary><p>Use the order form above — take a photo or upload one, then drag the scanner corners to the paper edges. Daylight works best.</p></details>
 <details><summary>Can I use an old drawing?</summary><p>Yes. If you can photograph it clearly, we can print it. Fridge classics are our favourite kind.</p></details>
 <details><summary>When do I pay?</summary><p>You can pay via UPI right in the order form. Prefer to see it first? Tap “request a free preview” under the pay button and we will send the design on WhatsApp before you pay.</p></details>
 <details><summary>I'm a school. How does the pilot work?</summary><p>We start with one art class. With parent permission, families get a private preview and choose whether to order — your team handles no orders, printing or delivery.</p></details>
@@ -571,9 +565,11 @@ function warp(){
   var p00=bilin(u0,v0),p10=bilin(u1,v0),p01=bilin(u0,v1);
   ctx.save();ctx.beginPath();
   ctx.rect(u0*W,v0*H,W/GX+1,H/GY+1);ctx.clip();
-  var a=(p10[0]-p00[0])/(W/GX),b=(p10[1]-p00[1])/(W/GX);
-  var cc=(p01[0]-p00[0])/(H/GY),dd=(p01[1]-p00[1])/(H/GY);
-  ctx.transform(a,b,cc,dd,p00[0]-a*u0*W-cc*v0*H,p00[1]-b*u0*W-dd*v0*H);
+  var sx1=p10[0]-p00[0],sy1=p10[1]-p00[1],sx2=p01[0]-p00[0],sy2=p01[1]-p00[1];
+  var det=sx1*sy2-sx2*sy1;if(!det){ctx.restore();continue;}
+  var dw=W/GX,dh=H/GY;
+  var a=dw*sy2/det,b=-dh*sy1/det,cc=-dw*sx2/det,dd=dh*sx1/det;
+  ctx.transform(a,b,cc,dd,u0*W-(a*p00[0]+cc*p00[1]),v0*H-(b*p00[0]+dd*p00[1]));
   ctx.drawImage(srcImg,0,0);ctx.restore();
  }
  // enhance: white paper, pop colours
