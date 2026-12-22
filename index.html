@@ -612,9 +612,12 @@ a,button,input,textarea,select,label,.product{cursor:pointer}
 <canvas id="scribble-trail"></canvas>
 <script>
 (function(){
-var c=document.getElementById('scribble-trail'),ctx=c.getContext('2d'),pts=[],last=null;
+var c=document.getElementById('scribble-trail'),ctx=c.getContext('2d'),pts=[],last=null,down=false;
+addEventListener('pointerdown',function(e){down=true;last={x:e.clientX,y:e.clientY};});
+addEventListener('pointerup',function(){down=false;last=null;});
 function size(){c.width=innerWidth;c.height=innerHeight;}size();addEventListener('resize',size);
 addEventListener('pointermove',function(e){
+ if(!down)return;
  if(e.target.closest('a,button,input,textarea,select,label')){last=null;return;}
  var now=performance.now();
  if(last)pts.push({x1:last.x,y1:last.y,x2:e.clientX,y2:e.clientY,t:now});
