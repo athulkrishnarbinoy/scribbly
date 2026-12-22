@@ -604,4 +604,32 @@ art.addEventListener('change',function(){
 });
 })();
 </script>
-</body></html>
+<style>
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 28 L7 19 L22 4 L28 10 L13 25 Z' fill='%23F8B71D' stroke='%231F3550' stroke-width='1.5'/%3E%3Cpath d='M4 28 L7 19 L13 25 Z' fill='%23FFF3D6'/%3E%3Cpath d='M4 28 L6 24 L8 26 Z' fill='%232F759F'/%3E%3Cpath d='M22 4 L25 1 L31 7 L28 10 Z' fill='%23BA3368'/%3E%3C/svg%3E") 4 28,auto}
+a,button,input,textarea,select,label,.product{cursor:pointer}
+#scribble-trail{position:fixed;inset:0;pointer-events:none;z-index:1500}
+</style>
+<canvas id="scribble-trail"></canvas>
+<script>
+(function(){
+var c=document.getElementById('scribble-trail'),ctx=c.getContext('2d'),pts=[],last=null;
+function size(){c.width=innerWidth;c.height=innerHeight;}size();addEventListener('resize',size);
+addEventListener('pointermove',function(e){
+ if(e.target.closest('a,button,input,textarea,select,label')){last=null;return;}
+ var now=performance.now();
+ if(last)pts.push({x1:last.x,y1:last.y,x2:e.clientX,y2:e.clientY,t:now});
+ last={x:e.clientX,y:e.clientY};
+});
+(function draw(){
+ var now=performance.now();ctx.clearRect(0,0,c.width,c.height);
+ pts=pts.filter(function(p){return now-p.t<2000;});
+ ctx.lineCap='round';ctx.lineJoin='round';
+ pts.forEach(function(p){
+  var a=1-(now-p.t)/2000;
+  ctx.strokeStyle='rgba(47,117,159,'+(a*0.85)+')';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(p.x1,p.y1);ctx.lineTo(p.x2,p.y2);ctx.stroke();
+ });
+ requestAnimationFrame(draw);
+})();
+})();
+</script></body></html>
