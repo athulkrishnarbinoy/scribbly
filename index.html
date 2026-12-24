@@ -305,6 +305,8 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 <select id="f-size" name="tshirt-size"><option value="">Select size</option><option>2-3 years</option><option>4-5 years</option><option>6-7 years</option><option>8-9 years</option><option>10-11 years</option><option>12-13 years</option></select></div>
 <div class="field"><label for="f-parent">Your name</label>
 <input id="f-parent" name="parent-name" type="text" placeholder="Parent / guardian name" required></div>
+<div class="field"><label for="f-email">Email (for order confirmation)</label>
+<input id="f-email" name="email" type="email" placeholder="you@example.com" required></div>
 <div class="field"><label for="f-phone">WhatsApp number</label>
 <input id="f-phone" name="whatsapp" type="tel" placeholder="+91 ..." required></div>
 <div class="field full"><label>Upload their artwork</label>
@@ -435,7 +437,7 @@ document.getElementById('upi-pay').addEventListener('click',function(){document.
 document.getElementById('preview-request').addEventListener('click',function(){document.getElementById('f-intent').value='preview';});
 document.getElementById('order-form').addEventListener('submit',function(e){
   e.preventDefault();
-  var req=[['f-child',"child's name"],['f-parent','your name'],['f-phone','WhatsApp number'],['f-address','delivery address'],['f-city','city'],['f-pin','PIN code'],['f-state','state']];
+  var req=[['f-child',"child's name"],['f-parent','your name'],['f-email','email'],['f-phone','WhatsApp number'],['f-address','delivery address'],['f-city','city'],['f-pin','PIN code'],['f-state','state']];
   for(var i=0;i<req.length;i++){var el=document.getElementById(req[i][0]);if(el&&!el.value.trim()){alert('Please fill in '+req[i][1]+' first.');el.focus();el.scrollIntoView({behavior:'smooth',block:'center'});return;}}
   if(document.getElementById('f-product').value.indexOf('t-shirt')>-1&&!document.getElementById('f-size').value){alert('Please select a t-shirt size first.');document.getElementById('f-size').focus();return;}
   var artFile=document.getElementById('f-art');
@@ -456,7 +458,7 @@ document.getElementById('order-form').addEventListener('submit',function(e){
   var upiLink=window.__scribblyUpiLink(); document.getElementById('order-id-big').textContent=oid;
   document.getElementById('wa-track').href='https://wa.me/919497364616?text='+encodeURIComponent('Hi Scribbly! Track my order '+oid);
   fetch('/',{method:'POST',body:data}).catch(function(){});
-  (function(){var payload={orderId:oid,product:data.get('product'),amount:data.get('amount'),childName:data.get('child-name'),parentName:data.get('parent-name'),whatsapp:data.get('whatsapp'),address:data.get('address'),city:data.get('city'),pin:data.get('pin'),state:data.get('state'),intent:intent,notes:(data.get('tshirt-size')?('Size: '+data.get('tshirt-size')+'. '):'')+(data.get('notes')||'')};
+  (function(){var payload={orderId:oid,product:data.get('product'),amount:data.get('amount'),childName:data.get('child-name'),parentName:data.get('parent-name'),whatsapp:data.get('whatsapp'),email:data.get('email'),address:data.get('address'),city:data.get('city'),pin:data.get('pin'),state:data.get('state'),intent:intent,notes:(data.get('tshirt-size')?('Size: '+data.get('tshirt-size')+'. '):'')+(data.get('notes')||'')};
   function send(){fetch(window.SCRIBBLY_BACKEND,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});}
   var f=artFile.files&&artFile.files[0];
   if(f&&window.SCRIBBLY_BACKEND){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement('canvas');var sc=Math.min(1,1600/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);payload.artworkBase64=c.toDataURL('image/jpeg',0.85);payload.artworkType='image/jpeg';send();};img.src=r.result;};r.readAsDataURL(f);}
