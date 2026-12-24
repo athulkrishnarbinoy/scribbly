@@ -287,7 +287,7 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 <input type="hidden" id="f-reference" name="order-reference" value="">
 <div class="form-grid">
 <input type="hidden" id="f-product" name="product" value="Mug — ₹399">
-<div class="field"><label for="f-child">Name to print (optional for free previews)</label>
+<div class="field"><label for="f-child">Name to print (paid orders only)</label>
 <input id="f-child" name="child-name" type="text" placeholder="e.g. Aarav or initials"></div>
 <div class="field"><label for="f-parent">Your name</label>
 <input id="f-parent" name="parent-name" type="text" placeholder="Parent / guardian name" required></div>
@@ -318,7 +318,7 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 <div class="field"><label>Payment</label>
 <div style="background:#fff;border:1px solid var(--line,#e8dccf);border-radius:14px;padding:14px">
 
-<button type="submit" id="upi-pay" style="display:block;width:100%;text-align:center;margin-top:6px;background:#BA3368;color:#fff;padding:18px 24px;border:none;cursor:pointer;border-radius:999px;font:inherit;font-weight:800;font-size:20px;white-space:normal">Continue to payment</button>
+<button type="button" id="upi-pay" style="display:block;width:100%;text-align:center;margin-top:6px;background:#BA3368;color:#fff;padding:18px 24px;border:none;cursor:pointer;border-radius:999px;font:inherit;font-weight:800;font-size:20px;white-space:normal">Continue to payment</button>
 <p class="form-note" style="font-size:13px;margin-top:10px">Payment options unlock after your order request is accepted.</p>
 </div></div>
 <div class="field full"><label for="f-notes">Anything else? (optional)</label>
@@ -420,11 +420,12 @@ function orderInvalid(id,message){
   var field=document.getElementById(id);
   if(field){field.focus();field.scrollIntoView({behavior:'smooth',block:'center'});}
 }
-orderForm.addEventListener('submit',async function(e){
-  e.preventDefault();
+// The preview is the only submit button; Enter/Go always requests a preview.
+// Payment is a separate, explicitly chosen button action.
+orderForm.addEventListener('submit',function(e){e.preventDefault();submitOrder('preview');});
+payButton.addEventListener('click',function(){submitOrder('upi');});
+async function submitOrder(intent){
   if(orderBusy||orderAccepted)return;
-  // Enter or an unknown submitter defaults to a free preview, never payment.
-  var intent=e.submitter===payButton?'upi':'preview';
   var req=[['f-parent','your name'],['f-phone','WhatsApp number']];
   if(intent==='upi')req=req.concat([['f-child','the name to print'],['f-address','delivery address'],['f-city','city'],['f-pin','PIN code'],['f-state','state']]);
   for(var i=0;i<req.length;i++){
@@ -444,7 +445,7 @@ orderForm.addEventListener('submit',async function(e){
   document.getElementById('f-amount').value=upiAmount();
   var data=new FormData(orderForm);
   if(intent==='preview'){
-    ['address','city','pin','state'].forEach(function(name){data.set(name,'');});
+    ['child-name','address','city','pin','state'].forEach(function(name){data.set(name,'');});
   }
   var upiLink=intent==='upi'?window.__scribblyUpiLink():null;
   var ref=data.get('order-reference');
@@ -471,7 +472,7 @@ orderForm.addEventListener('submit',async function(e){
   orderForm.style.display='none';
   document.getElementById('order-success').style.display='block';
   document.getElementById('order-success').scrollIntoView({behavior:'smooth',block:'center'});
-});
+}
 </script>
 
 
