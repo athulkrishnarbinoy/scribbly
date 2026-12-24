@@ -441,6 +441,11 @@ document.getElementById('order-form').addEventListener('submit',function(e){
   var upiLink=window.__scribblyUpiLink(); document.getElementById('order-id-big').textContent=oid;
   document.getElementById('wa-track').href='https://wa.me/919497364616?text='+encodeURIComponent('Hi Scribbly! Track my order '+oid);
   fetch('/',{method:'POST',body:data}).catch(function(){});
+  (function(){var payload={orderId:oid,product:data.get('product'),amount:data.get('amount'),childName:data.get('child-name'),parentName:data.get('parent-name'),whatsapp:data.get('whatsapp'),address:data.get('address'),city:data.get('city'),pin:data.get('pin'),state:data.get('state'),intent:intent,notes:data.get('notes')};
+  function send(){fetch(window.SCRIBBLY_BACKEND,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});}
+  var f=artFile.files&&artFile.files[0];
+  if(f&&window.SCRIBBLY_BACKEND){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement('canvas');var sc=Math.min(1,1600/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);payload.artworkBase64=c.toDataURL('image/jpeg',0.85);payload.artworkType='image/jpeg';send();};img.src=r.result;};r.readAsDataURL(f);}
+  else if(window.SCRIBBLY_BACKEND){send();}})();
   form.style.display='none';
   document.getElementById('success-title').textContent='Order placed 🎨';
   document.getElementById('success-text').textContent='Save your Order ID. Confirm it on WhatsApp first — do not pay yet.';
@@ -509,6 +514,7 @@ document.getElementById('pp-back').addEventListener('click',closeProduct);
 })();
 </script>
 <script>
+window.SCRIBBLY_BACKEND='https://script.google.com/macros/s/AKfycby3EMFMdTenJH1BLSQzjVVoY2IJa2qqlUgM-xz-ngSmqPxj7bvG_bXp1awg2hbCUQf1/exec';
 const UPI_ID='athulkrishnarbinoy-1@okaxis'; // TODO Athul: replace with real UPI ID
 function upiAmount(){const v=document.getElementById('f-product').value;const m=v.match(/₹([0-9,]+)/);return m?m[1].replace(/,/g,''):'399';}
 function updateUpi(){const amt=upiAmount();document.getElementById('f-amount').value=amt;
