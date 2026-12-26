@@ -690,4 +690,11 @@ addEventListener('pointermove',function(e){
  requestAnimationFrame(draw);
 })();
 })();
-</script><script data-goatcounter="https://scribbly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+</script><script data-goatcounter="https://scribbly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>
+(function(){var sent=false;function v(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function tryLead(){if(sent)return;var phone=v('f-phone').replace(/\D/g,'');if(phone.length<10||!v('f-parent'))return;sent=true;
+var payload={orderId:'LEAD-'+Math.floor(1000+Math.random()*9000),product:v('f-product'),amount:'',childName:v('f-child'),parentName:v('f-parent'),whatsapp:v('f-phone'),address:v('f-address'),city:v('f-city'),pin:v('f-pin'),state:v('f-state'),intent:'partial-lead',notes:'PARTIAL LEAD - filled form, did not submit. Email: '+v('f-email')};
+fetch(window.SCRIBBLY_BACKEND,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});}
+['f-phone','f-parent','f-email'].forEach(function(id){var e=document.getElementById(id);if(e){e.addEventListener('blur',tryLead);e.addEventListener('change',tryLead);}});})();
+</script>
+</body></html>
