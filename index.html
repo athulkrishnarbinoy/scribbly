@@ -365,7 +365,7 @@ footer img{height:72px;width:auto}footer p{color:var(--muted);margin-top:10px}
 <section id="track"><div class="shell"><div class="section-head center"><p class="eyebrow">Track Order</p><h2>Where is my <em>keepsake?</em></h2>
 <p style="color:var(--muted);font-size:17px">Enter your Order ID — we will open WhatsApp with it ready to send.</p>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-<input id="track-id" placeholder="SCR1234" style="padding:15px 18px;border:1px solid var(--line,#e8dccf);border-radius:999px;font:inherit;min-width:260px;text-transform:uppercase">
+<input id="track-id" placeholder="SCR0004" style="padding:15px 18px;border:1px solid var(--line,#e8dccf);border-radius:999px;font:inherit;min-width:260px;text-transform:uppercase">
 <button class="btn" id="track-btn" type="button">Track on WhatsApp →</button></div>
 <p id="track-last" style="color:var(--muted);margin-top:14px"></p></div></div></section>
 <script>
@@ -443,7 +443,7 @@ document.getElementById('order-form').addEventListener('submit',function(e){
   if(document.getElementById('f-product').value.indexOf('t-shirt')>-1&&!document.getElementById('f-size').value){alert('Please select a t-shirt size first.');document.getElementById('f-size').focus();return;}
   var artFile=document.getElementById('f-art');
   if(artFile&&(!artFile.files||!artFile.files[0])){alert('Please upload the artwork first — tap the upload box.');document.querySelector('.upload').scrollIntoView({behavior:'smooth',block:'center'});return;}
-  var oid='SCR'+Math.floor(1000+Math.random()*9000);
+  var oid=window.__nextOid||('SCR'+String(Math.floor(1000+Math.random()*9000)).padStart(4,'0'));
   document.getElementById('f-order-id').value=oid;
   var form=e.target, data=new FormData(form); data.set('order-id',oid);
   try{localStorage.setItem('scribbly-order',JSON.stringify({id:oid,product:data.get('product'),status:'Awaiting WhatsApp confirmation',at:Date.now()}));}catch(err){}
@@ -697,4 +697,4 @@ var payload={orderId:'LEAD-'+Math.floor(1000+Math.random()*9000),product:v('f-pr
 fetch(window.SCRIBBLY_BACKEND,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(function(){});}
 ['f-phone','f-parent','f-email'].forEach(function(id){var e=document.getElementById(id);if(e){e.addEventListener('blur',tryLead);e.addEventListener('change',tryLead);}});})();
 </script>
-</body></html>
+<script>fetch(window.SCRIBBLY_BACKEND+'?next=1').then(function(r){return r.json();}).then(function(d){if(d.next)window.__nextOid=d.next;}).catch(function(){});</script></body></html>
